@@ -1,0 +1,132 @@
+<!-- templates/index.html - Main Homepage -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MusicX - Modern Music Player</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">🎧 Music<span>X</span></div>
+            <div class="hamburger" onclick="toggleMobileMenu()">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            <div class="nav-links">
+                <a href="/">Home</a>
+                <a href="/dashboard">Dashboard</a>
+                <a href="#" onclick="document.getElementById('searchInput').scrollIntoView({behavior:'smooth'})">Search</a>
+                <a href="/login" class="auth-link-item">Login</a>
+                <a href="/signup" class="auth-link-item">Signup</a>
+                <a href="#" onclick="logout()" class="auth-link-item" style="display:none">Logout</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Feel the Music.<br>Build Your Playlist.</h1>
+            <p>Stream and manage your favorite Tamil tracks.</p>
+            <div class="cta-buttons">
+                <button class="btn btn-primary" onclick="createPlaylist()">Create Playlist</button>
+                <button class="btn btn-secondary" onclick="document.getElementById('songsGrid').scrollIntoView({behavior:'smooth'})">Explore Songs</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Trending Songs Section -->
+    <div class="section-header">
+        <h2>Trending Tamil Songs 🎶</h2>
+        <p>Top picks for you</p>
+    </div>
+    <div id="songsGrid" class="songs-grid"></div>
+
+    <!-- Search Section -->
+    <div class="section-header">
+        <h2>🔍 Search Music</h2>
+        <p>Find your favorite tracks</p>
+    </div>
+    <div style="padding: 0 5%; max-width: 600px; margin: 0 auto;">
+        <input type="text" id="searchInput" placeholder="Search by song or artist..." style="width:100%; padding:15px; border-radius:50px; background:rgba(255,255,255,0.1); border:1px solid rgba(255,255,255,0.2); color:white; font-size:1rem;">
+    </div>
+
+    <!-- Dashboard Preview Sections -->
+    <div class="dashboard-grid" style="padding-top: 2rem;">
+        <div class="dashboard-card">
+            <h3>❤️ Favorites</h3>
+            <div id="favoritesList">Loading...</div>
+        </div>
+        <div class="dashboard-card">
+            <h3>📂 My Playlists</h3>
+            <div id="playlistsList">Loading...</div>
+            <button class="btn btn-primary" style="margin-top:1rem; width:100%;" onclick="createPlaylist()">+ New Playlist</button>
+        </div>
+        <div class="dashboard-card">
+            <h3>🎧 Recently Played</h3>
+            <div id="recentlyPlayed">Loading...</div>
+        </div>
+    </div>
+
+    <!-- Sticky Audio Player -->
+    <div class="audio-player">
+        <div class="player-container">
+            <div class="now-playing">
+                <h4>Now Playing</h4>
+                <p id="nowPlayingTitle">Select a song</p>
+                <p id="nowPlayingArtist" style="font-size:0.8rem; color:#888">-</p>
+            </div>
+            <div class="player-controls">
+                <button class="control-btn" id="playPauseBtn">⏸</button>
+            </div>
+            <div class="progress-container">
+                <span class="time" id="currentTime">0:00</span>
+                <div class="progress-bar" id="progressBar">
+                    <div class="progress-filled" id="progressFilled"></div>
+                </div>
+                <span class="time" id="duration">0:00</span>
+            </div>
+            <div class="volume-control">
+                <span>🔊</span>
+                <input type="range" min="0" max="1" step="0.01" value="0.7" class="volume-slider" id="volumeSlider">
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>About MusicX</h3>
+                <p>Your ultimate destination for Tamil music streaming and playlist management.</p>
+            </div>
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms of Service</a>
+                <a href="#">Contact Us</a>
+            </div>
+            <div class="footer-section">
+                <h3>Follow Us</h3>
+                <div class="social-icons">
+                    <a href="#">📘</a>
+                    <a href="#">📷</a>
+                    <a href="#">🐦</a>
+                    <a href="#">🎵</a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 MusicX. All rights reserved. Made with ❤️ for Tamil Music Lovers.</p>
+        </div>
+    </footer>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

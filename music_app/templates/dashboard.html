@@ -1,0 +1,102 @@
+<!-- templates/dashboard.html - Personalized Dashboard -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - MusicX</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">🎧 Music<span>X</span></div>
+            <div class="hamburger" onclick="toggleMobileMenu()">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            <div class="nav-links">
+                <a href="/">Home</a>
+                <a href="/dashboard">Dashboard</a>
+                <a href="#" onclick="logout()">Logout</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="dashboard-container">
+        <div class="welcome-banner">
+            <h1>Welcome back, <span id="username">Music Lover</span>!</h1>
+            <p>Your personal music dashboard</p>
+        </div>
+
+        <div class="dashboard-grid">
+            <div class="dashboard-card">
+                <h3>❤️ Your Favorites</h3>
+                <div id="favoritesList">Loading...</div>
+            </div>
+            
+            <div class="dashboard-card">
+                <h3>📂 Your Playlists</h3>
+                <div id="playlistsList">Loading...</div>
+                <button class="btn btn-primary" style="margin-top:1rem; width:100%;" onclick="createPlaylist()">+ Create New Playlist</button>
+            </div>
+            
+            <div class="dashboard-card">
+                <h3>🎧 Recently Played</h3>
+                <div id="recentlyPlayed">Loading...</div>
+            </div>
+            
+            <div class="dashboard-card">
+                <h3>🎵 Recommended For You</h3>
+                <div id="recommendedSongs">Loading...</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Audio Player -->
+    <div class="audio-player">
+        <div class="player-container">
+            <div class="now-playing">
+                <h4>Now Playing</h4>
+                <p id="nowPlayingTitle">Select a song</p>
+            </div>
+            <div class="player-controls">
+                <button class="control-btn" id="playPauseBtn">⏸</button>
+            </div>
+            <div class="progress-container">
+                <span class="time" id="currentTime">0:00</span>
+                <div class="progress-bar" id="progressBar">
+                    <div class="progress-filled" id="progressFilled"></div>
+                </div>
+                <span class="time" id="duration">0:00</span>
+            </div>
+            <div class="volume-control">
+                <span>🔊</span>
+                <input type="range" min="0" max="1" step="0.01" value="0.7" class="volume-slider" id="volumeSlider">
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+    <script>
+        // Set username
+        const session = localStorage.getItem('session');
+        if (session) {
+            const user = JSON.parse(session);
+            document.getElementById('username').textContent = user.username;
+        } else {
+            window.location.href = '/login';
+        }
+        
+        // Load dashboard data
+        document.addEventListener('DOMContentLoaded', () => {
+            loadFavorites();
+            loadPlaylists();
+            loadRecentlyPlayed();
+            loadSongs();
+        });
+    </script>
+</body>
+</html>
